@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Timer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="timer-panel">
+      <div class="timer-glow focus" id="timerGlow"></div>
+      <div class="mode-tabs">
+        <button
+          class="mode-tab active"
+          onclick="setMode(this, 'focus', 25, 'Focus')"
+        >
+          Focus
+        </button>
+        <button
+          class="mode-tab"
+          onclick="setMode(this, 'break', 5, 'Short Break')"
+        >
+          Short Break
+        </button>
+        <button
+          class="mode-tab"
+          onclick="setMode(this, 'long', 15, 'Long Break')"
+        >
+          Long Break
+        </button>
+      </div>
+      <div class="timer-ring-wrap">
+        <svg class="ring-svg" width="220" height="220" viewBox="0 0 220 220">
+          <circle class="ring-bg" cx="110" cy="110" r="96" />
+          <circle
+            class="ring-progress"
+            id="ringProgress"
+            cx="110"
+            cy="110"
+            r="96"
+            stroke="#7c5cfc"
+            stroke-dasharray="603"
+            stroke-dashoffset="0"
+          />
+        </svg>
+        <div class="timer-center">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-label" id="timerLabel">Focus Time</div>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button class="ctrl-btn" onclick="skipTimer()" title="Skip">
+          &#8649;
+        </button>
+        <button class="play-btn" id="playBtn" onclick="toggleTimer()">
+          &#9654;
+        </button>
+        <button class="ctrl-btn" onclick="resetTimer()" title="Reset">
+          &#8635;
+        </button>
+      </div>
+      <div class="session-dots" id="sessionDots"></div>
+      <div class="timer-stats">
+        <div class="tstat">
+          <div class="tstat-val" id="statSessions">0</div>
+          <div class="tstat-label">Sessions</div>
+        </div>
+        <div class="tstat">
+          <div class="tstat-val" id="statFocus">0m</div>
+          <div class="tstat-label">Focus</div>
+        </div>
+        <div class="tstat">
+          <div class="tstat-val" id="statTasks">0</div>
+          <div class="tstat-label">Done</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks-panel">
+      <div class="tasks-header">
+        <div class="tasks-title">Task Queue</div>
+        <div class="tasks-sub" id="tasksSub">Loading tasks...</div>
+      </div>
+      <div class="add-task">
+        <div class="add-task-row">
+          <input
+            class="task-input"
+            id="taskInput"
+            type="text"
+            placeholder="Add a task..."
+            onkeydown="if (event.key === 'Enter') addTask();"
+          />
+          <input
+            class="est-input"
+            id="estInput"
+            type="number"
+            min="1"
+            max="10"
+            value="1"
+            title="Estimated pomodoros"
+          />
+          <button class="add-btn" onclick="addTask()">+ Add</button>
+        </div>
+      </div>
+      <div class="task-filters">
+        <button class="task-filter active" onclick="setFilter(this, 'all')">
+          All
+        </button>
+        <button class="task-filter" onclick="setFilter(this, 'active')">
+          Active
+        </button>
+        <button class="task-filter" onclick="setFilter(this, 'done')">
+          Done
+        </button>
+      </div>
+      <div class="tasks-sep"></div>
+      <div class="tasks-progress">
+        <div class="progress-label" id="progressLabel">
+          0 of 0 tasks completed
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="notif" id="notif"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
